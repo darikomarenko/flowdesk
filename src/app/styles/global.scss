@@ -1,0 +1,32 @@
+@use './abstracts/variables' as *;
+
+:root {
+  --sidebar-width: #{$sidebar-width};
+  --header-height: #{$header-height};
+  --page-bg: #{$bg};
+  --surface: #{$surface};
+  --text: #{$text};
+  --muted: #{$muted};
+  --border: #{$border};
+  --radius: #{$radius};
+  --space: #{$space};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $font-family;
+  background: $bg;
+  color: $text;
+}
