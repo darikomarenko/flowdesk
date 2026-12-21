@@ -1,10 +1,13 @@
-import { DashboardPage } from '../pages/dashboard/DashBoardPage';
+import { DashboardPage } from '../pages/dashboard/DashboardPage';
+import { AppLayout } from './layouts/AppLayout';
 import { AppProviders } from './providers/AppProviders';
 
 export function App() {
   return (
     <AppProviders>
-      <DashboardPage />
+      <AppLayout>
+        <DashboardPage />
+      </AppLayout>
     </AppProviders>
   );
 }

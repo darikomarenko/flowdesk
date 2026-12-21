@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { TablerIcon } from '@tabler/icons-react';
 import {
   Drawer,
   List,
@@ -10,11 +11,17 @@ import {
 import { IconFolders, IconLayoutDashboard, IconSettings } from '@tabler/icons-react';
 import styles from './Sidebar.module.scss';
 
-const items = [
+const items: SidebarItem[] = [
   { id: 'dashboard', label: 'Дашборд', icon: IconLayoutDashboard },
   { id: 'projects', label: 'Проекты', icon: IconFolders },
   { id: 'settings', label: 'Настройки', icon: IconSettings },
 ];
+
+type SidebarItem = {
+  id: string;
+  label: string;
+  icon: TablerIcon;
+};
 
 export function Sidebar() {
   const [active, setActive] = useState('dashboard');
@@ -39,24 +46,26 @@ export function Sidebar() {
           Flowdesk
         </Typography>
       </div>
-      <List className={styles.nav}>
-        {items.map((item) => {
-          const Icon = item.icon;
-          return (
-            <ListItemButton
-              key={item.id}
-              selected={active === item.id}
-              onClick={() => setActive(item.id)}
-              sx={{ borderRadius: 2, mb: 0.5 }}
-            >
-              <ListItemIcon sx={{ minWidth: 36 }}>
-                <Icon size={20} stroke={1.75} />
-              </ListItemIcon>
-              <ListItemText primary={item.label} />
-            </ListItemButton>
-          );
-        })}
-      </List>
+      <nav aria-label="Основная навигация">
+        <List className={styles.nav}>
+          {items.map((item) => {
+            const Icon = item.icon;
+            return (
+              <ListItemButton
+                key={item.id}
+                selected={active === item.id}
+                onClick={() => setActive(item.id)}
+                sx={{ borderRadius: 2, mb: 0.5 }}
+              >
+                <ListItemIcon sx={{ minWidth: 36 }}>
+                  <Icon size={20} stroke={1.75} />
+                </ListItemIcon>
+                <ListItemText primary={item.label} />
+              </ListItemButton>
+            );
+          })}
+        </List>
+      </nav>
     </Drawer>
   );
 }
