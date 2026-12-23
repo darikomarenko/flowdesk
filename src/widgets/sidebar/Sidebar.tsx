@@ -1,31 +1,31 @@
-import { useState } from 'react';
+import { NavLink } from 'react-router';
 import type { TablerIcon } from '@tabler/icons-react';
 import {
   Drawer,
   List,
-  ListItemButton,
   ListItemIcon,
   ListItemText,
   Typography,
+  ListItemButton,
 } from '@mui/material';
 import { IconFolders, IconLayoutDashboard, IconSettings } from '@tabler/icons-react';
 import styles from './Sidebar.module.scss';
 
 const items: SidebarItem[] = [
-  { id: 'dashboard', label: 'Дашборд', icon: IconLayoutDashboard },
-  { id: 'projects', label: 'Проекты', icon: IconFolders },
-  { id: 'settings', label: 'Настройки', icon: IconSettings },
+  { id: 'dashboard', label: 'Дашборд', icon: IconLayoutDashboard, path: '/', end: true },
+  { id: 'projects', label: 'Проекты', icon: IconFolders, path: '/projects' },
+  { id: 'settings', label: 'Настройки', icon: IconSettings, path: '/settings' },
 ];
 
 type SidebarItem = {
   id: string;
   label: string;
   icon: TablerIcon;
+  path: string;
+  end?: boolean;
 };
 
 export function Sidebar() {
-  const [active, setActive] = useState('dashboard');
-
   return (
     <Drawer
       variant="permanent"
@@ -51,17 +51,16 @@ export function Sidebar() {
           {items.map((item) => {
             const Icon = item.icon;
             return (
-              <ListItemButton
-                key={item.id}
-                selected={active === item.id}
-                onClick={() => setActive(item.id)}
-                sx={{ borderRadius: 2, mb: 0.5 }}
-              >
-                <ListItemIcon sx={{ minWidth: 36 }}>
-                  <Icon size={20} stroke={1.75} />
-                </ListItemIcon>
-                <ListItemText primary={item.label} />
-              </ListItemButton>
+              <NavLink to={item.path} end={item.end}>
+                {({ isActive }) => (
+                  <ListItemButton selected={isActive} sx={{ borderRadius: 2, mb: 0.5 }}>
+                    <ListItemIcon sx={{ minWidth: 36 }}>
+                      <Icon size={20} stroke={1.75} />
+                    </ListItemIcon>
+                    <ListItemText primary={item.label} />
+                  </ListItemButton>
+                )}
+              </NavLink>
             );
           })}
         </List>

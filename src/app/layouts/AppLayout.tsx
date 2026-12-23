@@ -1,15 +1,11 @@
-import type { ReactNode } from 'react';
+import { Outlet } from 'react-router';
 
 import { Header } from '../../widgets/header/Header';
 import { Sidebar } from '../../widgets/sidebar/Sidebar';
 
 import styles from './AppLayout.module.scss';
 
-interface AppLayoutProps {
-  children: ReactNode;
-}
-
-export function AppLayout({ children }: AppLayoutProps) {
+export function AppLayout() {
   return (
     <div className={styles.layout}>
       <div className={styles.header}>
@@ -21,7 +17,9 @@ export function AppLayout({ children }: AppLayoutProps) {
           <Sidebar />
         </div>
 
-        <main className={styles.main}>{children}</main>
+        <main className={styles.main}>
+          <Outlet />
+        </main>
       </div>
     </div>
   );
