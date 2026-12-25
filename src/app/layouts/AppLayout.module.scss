@@ -11,3 +11,14 @@
 .main {
   padding: 24px;
 }
+
+@media (max-width: 899px) {
+  .sidebar {
+    width: 0;
+  }
+
+  .main {
+    width: 100%;
+    min-width: 0;
+  }
+}

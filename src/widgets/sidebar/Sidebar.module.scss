@@ -3,19 +3,69 @@
   align-items: center;
   gap: 10px;
   height: var(--header-height);
-  padding: 0 20px;
+  padding: 0 22px;
   border-bottom: 1px solid var(--border);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+
+  :global(.MuiTypography-root) {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #20243a;
+  }
 }
 
 .mark {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
   border-radius: 8px;
-  background: #4f46e5;
+  background: #635bff;
 }
 
 .nav {
-  padding: 12px;
+  padding: 18px 12px;
+
+  :global(.MuiListItemButton-root) {
+    min-height: 42px;
+    padding: 0 12px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    color: #73778b;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+
+    &:hover {
+      background-color: #f5f5fa;
+      color: #34364a;
+    }
+
+    &.Mui-selected {
+      background-color: #efeeff;
+      color: #635bff;
+
+      &:hover {
+        background-color: #e9e7ff;
+      }
+
+      :global(.MuiListItemIcon-root) {
+        color: #635bff;
+      }
+    }
+  }
+
+  :global(.MuiListItemIcon-root) {
+    min-width: 34px;
+    color: inherit;
+  }
+
+  :global(.MuiListItemText-primary) {
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+.nav {
+  :global(a) {
+    text-decoration: none;
+  }
 }

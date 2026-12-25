@@ -25,10 +25,18 @@ type SidebarItem = {
   end?: boolean;
 };
 
-export function Sidebar() {
+interface SidebarProps {
+  isMobile: boolean;
+  mobileOpen: boolean;
+  onClose: () => void;
+}
+
+export function Sidebar({ isMobile, mobileOpen, onClose }: SidebarProps) {
   return (
     <Drawer
-      variant="permanent"
+      variant={isMobile ? 'temporary' : 'permanent'}
+      open={isMobile ? mobileOpen : true}
+      onClose={onClose}
       sx={{
         width: 'var(--sidebar-width)',
         flexShrink: 0,
@@ -51,10 +59,10 @@ export function Sidebar() {
           {items.map((item) => {
             const Icon = item.icon;
             return (
-              <NavLink to={item.path} end={item.end}>
+              <NavLink key={item.id} to={item.path} end={item.end} onClick={onClose}>
                 {({ isActive }) => (
-                  <ListItemButton selected={isActive} sx={{ borderRadius: 2, mb: 0.5 }}>
-                    <ListItemIcon sx={{ minWidth: 36 }}>
+                  <ListItemButton selected={isActive}>
+                    <ListItemIcon>
                       <Icon size={20} stroke={1.75} />
                     </ListItemIcon>
                     <ListItemText primary={item.label} />
