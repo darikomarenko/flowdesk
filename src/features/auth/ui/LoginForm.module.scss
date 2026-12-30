@@ -1,0 +1,102 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    color: #41445a;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #e3e5ed;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #20243a;
+    font: inherit;
+    font-size: 14px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &::placeholder {
+      color: #a0a3b2;
+    }
+
+    &:hover {
+      border-color: #c5c7d4;
+    }
+
+    &:focus {
+      border-color: #635bff;
+      box-shadow: 0 0 0 3px rgb(99 91 255 / 12%);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: #e05252;
+    }
+  }
+}
+
+.error {
+  color: #d14343;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.passwordWrapper {
+  position: relative;
+  width: 100%;
+
+  input {
+    padding-right: 48px;
+  }
+
+  .passwordToggle {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    color: #635bff;
+  }
+}
+.submitButton {
+  width: 100%;
+  height: 46px;
+  margin-top: 4px;
+  border: none;
+  border-radius: 8px;
+  background: #635bff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #5148e5;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}

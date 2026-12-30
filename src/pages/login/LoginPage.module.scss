@@ -1,0 +1,81 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: #f5f6fc;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #20243a;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: #635bff;
+  color: #fff;
+  font-weight: 700;
+}
+
+.header {
+  margin-bottom: 28px;
+  text-align: center;
+
+  h1 {
+    margin: 0 0 8px;
+    color: #20243a;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: #73778b;
+    font-size: 14px;
+  }
+}
+
+.formCard {
+  padding: 32px;
+  border: 1px solid #e8eaf0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgb(30 30 60 / 4%);
+
+  h2 {
+    margin: 0 0 24px;
+    color: #20243a;
+    font-size: 20px;
+  }
+}
+
+.footer {
+  margin-top: 28px;
+  color: #9295a5;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .formCard {
+    padding: 24px 20px;
+  }
+}

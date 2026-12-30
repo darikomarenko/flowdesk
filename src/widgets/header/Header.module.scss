@@ -3,3 +3,16 @@
   border-bottom: 1px solid var(--border);
   background: var(--surface);
 }
+
+.actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+
+  .logoutButton {
+    text-transform: none;
+    border-color: var(--border);
+    border-radius: 8px;
+    font-weight: 500;
+  }
+}
